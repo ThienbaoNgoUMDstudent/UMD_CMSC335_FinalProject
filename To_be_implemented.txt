@@ -1,0 +1,174 @@
+--- junk ---
+
+  <h2>Render Info</h2>
+
+            <ul>
+                <li>
+                    <strong>Name:</strong> Thienbao Ngo
+                </li>
+
+                <li>
+                    <strong>Render Location: </strong><a href="https://source2-kejb.onrender.com"><span>https://source2-kejb.onrender.com</span> </a>
+                </li>
+            </ul>
+    
+        <!-- Will only work when you display on terp connect. -->
+--------------
+
+
+
+
+
+
+
+
+
+(How mongoose / schema works?)
+
+const mongoose = require('mongoose');
+
+// Connect to MongoDB
+mongoose.connect('mongodb://localhost:27017/myDatabase', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+});
+
+// Define a schema
+const userSchema = new mongoose.Schema({
+  name: String,
+  age: Number,
+  email: String,
+});
+
+// Create a model
+const User = mongoose.model('User', userSchema);
+
+// Insert a document
+const user = new User({ name: 'Mohit Kumar', age: 25, email: 'mohit@example.com' });
+user.save().then(() => console.log('User saved'));
+
+
+
+
+
+
+/*
+        In case you want a drawing feature.
+
+        Nelson code
+
+        Will commenting this out break it?
+
+        document.onmousemove = evt => {
+            context.fillStyle = color;
+            context.fillRect(evt.offsetX, evt.offsetY, sideLength, sideLength);
+        };
+
+        document.onkeypress = evt => {
+            if (evt.key === "Enter") {
+                if (color === "red") {
+                    color = "white";
+                    sideLength = 500;
+                } else {
+                    color = "red";
+                    sideLength = 5;
+                }
+            }
+        };
+
+*/
+
+
+
+
+const amplitude = 80;
+            const frequency = 0.03;
+
+            context.fillStyle = next_color;
+
+            // Plot points every 4 pixels across the width of the canvas
+            for (let x = 0; x <= canvas.width; x += 1) {
+
+                const y = centerY - amplitude * Math.sin(frequency * x);
+
+                context.fillRect(x, y, pointThickness, pointThickness);
+            }
+        
+        
+
+--- ---- ---
+
+Possible implementation?
+
+<!-- Operations. -->
+
+            <table>
+                <caption class="operations"></caption>
+
+                <thead> 
+                            
+                    <tr>
+                            <th>Functions</th>
+                            <th>Execute</th>
+                    </tr>
+
+                </thead>
+
+            <tbody>
+
+            <tr>
+                <td class="science-gothic">Motivation</td>
+                <td>[Put button here.]</td>
+            </tr>
+            <tr>
+                <td class="science-gothic">Weapon</td>
+                <td>[Put button here.]</td>
+            </tr>
+            <tr>
+                <td class="science-gothic">Love Interest</td>
+                <td>[Put button here.]</td>
+            </tr>
+            <tr>
+                <td class="science-gothic">Reset graph.</td>
+                <td>[Put button here.]</td>
+            </tr>
+
+            <tbody>
+
+            </table>
+
+
+--- ---- ---
+
+
+
+
+
+CSS and Google Font.
+
+    <!--
+        
+        What would be the easiest thing to implement first?
+        - A Background. Perhaps some color too. [Implemented.]
+        - Description of what the topic is.
+
+    -->
+
+
+
+    <!-- For linking with CSS file.-->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Favicon Stuff, will it work? -->
+    <link rel="icon" href="favicon.ico">
+
+    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- Google Font Stuff -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">

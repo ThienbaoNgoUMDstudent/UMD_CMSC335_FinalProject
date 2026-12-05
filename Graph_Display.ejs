@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--
+    You need to use EJS to dynamically inject tags.
+-->
+
+<head>
+
+    <meta charset="utf-8">
+
+    <!-- For responsive page and proper scaling based on device -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Only search engines can read this. -->
+    <title>Graphing Calculator</title>
+
+<!--
+TO-DOs:
+
+    - Add google font
+        - Refer to "to_be_implemented."
+
+    - Add CSS
+
+    - Add drawing program.
+
+    - Randomly generated colors.
+
+    - Give the graph a border.
+
+
+    - Add a scale_value?
+
+    - Add a way to erase lines without resetting the page?
+
+-->
+
+</head>
+
+<!-- End of head. -->
+
+
+
+    <body>
+
+
+        <!--
+        Could be important to load this first.
+        -->
+        <script src="https://unpkg.com/mathjs@15.3.0/lib/browser/math.js"></script>
+
+        <h2>Graph</h2>
+
+        <div>
+        The graph below only has quadrants I and IV.
+        </div>
+
+        <!-- 
+        As in these ones.
+
+        |+
+        |---
+        |-
+        
+        -->
+
+        <!-- The Graph. -->
+        <canvas id="canvas" width="600" height="400"></canvas>
+
+
+        <hr>
+        
+        <div>
+        When inputting your equation, only use 'x' as the variable name.
+        </div>
+
+
+        <script>
+
+        // Add to seperate doc?
+        "use strict";
+
+        // Sets up canvas elements.
+            const canvas = document.querySelector("canvas");
+            const context = canvas.getContext("2d");
+            
+            const DEFAULTFUNCTIONS = ["0"];
+            const TESTFUNCTIONS = ["0", "x", "2 * x"]; // Add as many as you like.
+
+        // Sets up how the line will be drawn.
+        let next_color =
+             "black"
+                /* Color would be independent of users.
+                So you shouldn't have it be stored in
+                the server. */
+            , pointThickness = 2;
+        // --- --- --- --- --- --- --- --- ---
+
+        // Set up MATH.
+            const heightCorrection = canvas.height / 2; // Half of whatever the height is.
+
+            const origin = [0, (0 + heightCorrection)];
+
+            let [origin_x, origin_y] = origin;
+
+
+        // Test Functions.
+
+            function test1_SinWave(x){
+
+                const amplitude = 80;
+                const frequency = 0.03;
+
+                return amplitude * Math.sin(frequency * x);
+
+            }
+
+        // End of Test Functions.
+
+        
+        // Helper Functions:
+
+            function* generator() {
+                while (true) {
+                    yield 1;
+                    yield 2;
+                    yield 3;
+                }
+            }
+
+        // Keep it as doMath.
+
+            function doMath(x, expression){
+                
+                // Something to do all math.
+                return math.evaluate(expression, { x: x });
+            }
+
+        // getWeather. Rewrite to be called get Math.
+
+        function drawFunction(expression) {
+
+            context.fillStyle = next_color;
+
+            // y never changes. Only display y.
+            /*y already equals canvas.height / 2*/
+
+            //
+            for (let x = origin_x; x <= canvas.width; x += 1) {
+
+                /* 
+                    Calculate Number.
+                    display_y = y - [result of math equation.];
+                */
+                    let y = origin_y - doMath(x, expression); // Test.
+
+                // Draw point.
+                context.fillRect(x, y, pointThickness, pointThickness);
+
+                // Reset.
+                y = 0;
+
+            }
+
+            // Turn this into a function? MakeColor?
+
+            // After every function is drawn, change color.
+
+                let random1 = Math.floor(Math.random() * (256 / 2));
+                let random2 = Math.floor(Math.random() * (256 / 2));
+                let random3 = Math.floor(Math.random() * (256 / 2));
+
+                let random4 = generator();
+
+                    if(random4 == 1){
+                        random1 = 0;
+                    }
+                    else if(random4 == 2){
+                        random2 = 0;
+                    }
+                    else if(random4 == 3){
+                        random3 = 0;
+                    }
+
+                //Insert implemented change color function here.
+                next_color = `rgb(${random1}, ${random2}, ${random3})`
+            
+        }
+
+        function drawFunctions(theArray = DEFAULTFUNCTIONS){
+
+            /* For loop -> all the equations on mongo DB */
+
+            theArray.forEach(equation => {
+                drawFunction(equation);
+            });
+
+        }
+
+        // This draws the function.
+        drawFunctions(DEFAULTFUNCTIONS);
+
+    </script>
+
+
+
+
+    <!-- End of script. -->
+
+        
+        <pre class="Reading">
+        </pre>
+
+        <div>
+        Use the following to post a demo of the application.
+        </div>
+
+        <br>
+
+        <iframe width="300" height="300" src="https://www.youtube.com/embed/Bg6dxhJbq78"></iframe>
+
+    <hr>
+
+    <strong>Last Modified: </strong>
+        <!--#echo var="LAST_MODIFIED" -->
+        <!-- Doesn't work without php files. -->
+
+    </body> <!-- End of body. -->
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

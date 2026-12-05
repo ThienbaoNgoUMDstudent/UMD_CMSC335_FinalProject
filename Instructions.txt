@@ -1,0 +1,102 @@
+================================================================================
+FINAL EXAM PROJECT — CMSC335 (FALL 2026)
+Due: Tue, Dec 15, 11:55 PM (NO LATE DEADLINE)
+================================================================================
+
+OVERVIEW
+--------------------------------------------------------------------------------
+- Goal: Practice class concepts by implementing a Node.js application (topic is
+  up to you).
+- Teams: Solo or groups of up to 4 classmates (across any class section).
+- Deadline: Tuesday, Dec 15, 11:55 PM. There is NO LATE DEADLINE.
+
+  WARNING: No work is accepted after the deadline. Missing it due to
+  forgetting, being slightly late, or network issues may result in at least a
+  20-point penalty if accepted at all. Aim to submit the day before it is due.
+
+
+REQUIREMENTS
+--------------------------------------------------------------------------------
+- Stack: Node.js / Express.js / MongoDB application (no PHP).
+- Routing: Use express.Router() for some endpoints.
+- Database: Use Mongoose to interact with MongoDB; store and retrieve data.
+- Form: Include at least one form for user data input.
+- CSS: Define and use a CSS file with:
+    * At least background-color, color, and font-size properties.
+    * At least one Google Font.
+- External API: Rely on at least one API that provides data (weather,
+  pictures, etc.).
+    * Suggested sources (not restricted to these):
+      - https://github.com/public-apis/public-apis
+      - https://rapidapi.com/
+      - https://apipheny.io/free-api/
+      - https://www.cs.umd.edu/~nelson/classes/resources/web/api_list/
+    * IMPORTANT: setInterval, setTimeout, or bare fetch calls without
+      downloading online data do NOT satisfy this requirement.
+    * IMPORTANT: Contact the instructor for approval before using any API from
+      class examples or projects.
+- Libraries / Tools: Any libraries (e.g., React) or tools (e.g., Vite) are
+  allowed if all requirements are met.
+
+
+GRADING BREAKDOWN
+--------------------------------------------------------------------------------
+- 45% : Node.js / Express / express.Router()
+- 14% : MongoDB storage/retrieval using Mongoose
+-  8% : At least one form
+-  8% : CSS file requirement
+- 20% : External API requirement
+-  5% : Online deployment (e.g., free hosting such as https://render.com/)
+
+
+ADDITIONAL INFORMATION
+--------------------------------------------------------------------------------
+- Put real effort into the app (avoid minimal one-field, one-button apps).
+- Complexity expectations do not scale with group size.
+- Helping classmates outside your group is allowed.
+- Extending prior class projects receives no credit.
+- Include a README.md file in the main application directory (format below).
+- Use the Piazza "final" folder to find group members.
+- Treat this as a portfolio starter app you can keep building after class.
+- AI may be used to learn how to use an API, NOT to write app code.
+- Create a new MongoDB database user / connection string to avoid conflicts
+  with earlier projects.
+- The "Final Exam Project" submit server entry opens after the last regular
+  project finishes.
+
+
+README.MD FORMAT (MAIN APPLICATION DIRECTORY)
+--------------------------------------------------------------------------------
+Include all of the following fields (use Markdown so links are clickable; a
+YouTube demo video link is required for grading, though audio is optional):
+
+  1. Who Submitted the Project in the Submit Server — Name and directory ID of
+     the uploader.
+  2. Group Members — Name and directory ID (in parentheses) for each team
+     member (or just yourself).
+  3. App Description — One or two line summary.
+  4. YouTube Video Demo Link — Link to demo video (required for grading).
+  5. APIs Information — Names and links to APIs used.
+  6. Contact Email — Team contact email for questions.
+  7. Deployed App Link — Link to live deployment (e.g., Render URL).
+
+Example format:
+
+  Submitted by: Rose Smith (superterp)
+  Group Members: Rose Smith (superterp), Peter Santos (pmegaterp)
+  App Description: Allow users to find images, songs of an author, and store/retrieve the results.
+  YouTube Video Link: https://www.youtube.com/MyAmazingAPP
+  APIs: VideoApp (http:notrealvideoapp.what), SoundApp (http:notreadlsoundapp.what)
+  Contact Email:  superp@notreal.address.what
+  Deployed App Link: https://notreal.what.terpNel/myApp
+
+
+SUBMISSION CHECKLIST
+--------------------------------------------------------------------------------
+- Submit ONLY ONCE per group (only the last submission is graded).
+- Delete node_modules before zipping so it can be recreated via `npm install`.
+- Confirm README.md is in the main directory of your application.
+- Upload a .zip file to the submit server under "Final Exam Project".
+- Download and extract your uploaded zip to verify no files are missing
+  (missing files carry at least a -12 pt penalty).
+================================================================================
