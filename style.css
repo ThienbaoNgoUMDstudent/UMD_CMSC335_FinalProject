@@ -1,0 +1,14 @@
+body {
+    background-color: #e4f3c8;
+    font-family: "Science Gothic", sans-serif;
+}
+
+#canvas {
+    border: 3px solid black;
+    background-color: white;
+}
+
+#preamble {
+    color: darkred;
+    font-size: 20px;
+}

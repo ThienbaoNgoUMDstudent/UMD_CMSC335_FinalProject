@@ -15,24 +15,37 @@
     <!-- Only search engines can read this. -->
     <title>Graphing Calculator</title>
 
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Google Font: Science Gothic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+
 <!--
 TO-DOs:
 
+        (After mini server is working.)(Working.)
+
+- Add CSS
+  - Font (and background?)
     - Add google font
-        - Refer to "to_be_implemented."
+      - Refer to "to_be_implemented."
 
-    - Add CSS
+- Add a weather temp function with test code.
+  - Add a scale_value? (We wouldn't want temperatures going off the chart or look like it's in weird places.)
+        
+- Handle the weather app yourself.
 
-    - Add drawing program.
-
-    - Randomly generated colors.
-
-    - Give the graph a border.
+    (Only for style, not nessecary.)
+- Add a way to erase lines without resetting the page?
 
 
-    - Add a scale_value?
-
-    - Add a way to erase lines without resetting the page?
+    What are Sherman's responsibilities?
+- router
+- Mongoose
+- Server
+- TBD
 
 -->
 
@@ -40,10 +53,7 @@ TO-DOs:
 
 <!-- End of head. -->
 
-
-
     <body>
-
 
         <!--
         Could be important to load this first.
@@ -55,6 +65,8 @@ TO-DOs:
         <div>
         The graph below only has quadrants I and IV.
         </div>
+
+        <hr>
 
         <!-- 
         As in these ones.
@@ -75,6 +87,16 @@ TO-DOs:
         When inputting your equation, only use 'x' as the variable name.
         </div>
 
+        
+        <br>
+        Link 1
+        <br>
+        <br>
+        Link 2
+        <br>
+        <br>
+        Link 3
+        
 
         <script>
 
@@ -85,8 +107,13 @@ TO-DOs:
             const canvas = document.querySelector("canvas");
             const context = canvas.getContext("2d");
             
+            // I think this also goes unused.
             const DEFAULTFUNCTIONS = ["0"];
-            const TESTFUNCTIONS = ["0", "x", "2 * x"]; // Add as many as you like.
+
+            let run_functions = ["0"]
+
+            // Currently unused.
+            const TESTFUNCTIONS = ["0", "x", "2 * x"];
 
         // Sets up how the line will be drawn.
         let next_color =
@@ -136,9 +163,42 @@ TO-DOs:
                 // Something to do all math.
                 return math.evaluate(expression, { x: x });
             }
+        
 
-        // getWeather. Rewrite to be called get Math.
+        // WIP.
+        // You essentially made a URL route that acts like a function.
+        async function getFunctions() {
+            try {
 
+                // Sends a signal to the Graphing Server to retreive data.
+                const response = await fetch("/getfunctions");
+
+                // This checks to see if able to get the arrays from MongoDB successfully.
+                // If not, then it throws a new error.
+                if (!response.ok) {
+                    throw new Error(`Server responded with status ${response.status}`);
+                }
+
+                // Turns JSON into an array.
+                const expressions = await response.json();
+
+                // Checks to see if we actually got an Array.
+                if (!Array.isArray(expressions)) {
+                    throw new Error("Expected an array of expressions from /getfunctions");
+                }
+
+                return expressions;
+
+            } catch (error) {
+                console.error("Failed to load functions in Graph_Display:", error);
+            }
+        }
+
+        // getWeather. Not made yet.
+
+
+
+        let shutOff = generator();
         function drawFunction(expression) {
 
             context.fillStyle = next_color;
@@ -171,7 +231,7 @@ TO-DOs:
                 let random2 = Math.floor(Math.random() * (256 / 2));
                 let random3 = Math.floor(Math.random() * (256 / 2));
 
-                let random4 = generator();
+                const random4 = shutOff.next().value;
 
                     if(random4 == 1){
                         random1 = 0;
@@ -186,9 +246,9 @@ TO-DOs:
                 //Insert implemented change color function here.
                 next_color = `rgb(${random1}, ${random2}, ${random3})`
             
-        }
+        } // End of drawFunction.
 
-        function drawFunctions(theArray = DEFAULTFUNCTIONS){
+        function drawFunctions(theArray){
 
             /* For loop -> all the equations on mongo DB */
 
@@ -196,14 +256,24 @@ TO-DOs:
                 drawFunction(equation);
             });
 
-        }
+        } // End of drawFunctions.
 
-        // This draws the function.
-        drawFunctions(DEFAULTFUNCTIONS);
+        // Find out how to add functions to cluster (I forgot how).
+
+        async function main(){
+
+            // Overrides the default value.
+            run_functions = await getFunctions();
+
+            // This draws the function.
+            drawFunctions(run_functions);
+
+        } // End of main.
+
+        main();
+        
 
     </script>
-
-
 
 
     <!-- End of script. -->
@@ -212,34 +282,16 @@ TO-DOs:
         <pre class="Reading">
         </pre>
 
-        <div>
-        Use the following to post a demo of the application.
+        <div id="preamble">
+        The following is a demo of our application:
         </div>
 
         <br>
-
+        <!-- We link our final video here? -->
         <iframe width="300" height="300" src="https://www.youtube.com/embed/Bg6dxhJbq78"></iframe>
 
     <hr>
 
-    <strong>Last Modified: </strong>
-        <!--#echo var="LAST_MODIFIED" -->
-        <!-- Doesn't work without php files. -->
-
     </body> <!-- End of body. -->
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
