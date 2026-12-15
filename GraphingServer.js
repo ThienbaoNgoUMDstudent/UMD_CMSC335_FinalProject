@@ -1,146 +1,200 @@
-"use strict";
-
 /*
 
-    Prototype Server to send to Sherman.
+    NOTES: 
 
+    Don't forget! Remove the node_modules folder
+    before you submit!
 
+    Ask Sherman to fix API_KEY bug.
 
 */
 
-/* Boiler plate code. */
+    "use strict";
 
-    const path = require("path");
-    const express = require("express");
-    const { MongoClient, ServerApiVersion } = require("mongodb");
+    /* Boiler plate code. */
 
-    require("dotenv").config({
-        path: path.resolve(__dirname, ".env"),
-    });
+        //Our imports:
 
-    const app = express();
+        const path = require("path");
 
-    //Ignores the ejs at the end.
-    app.set("view engine", "ejs");
+        /* File System. */
+            const fs = require("fs");
 
-    app.set("views", __dirname);
+        const mongoose = require("mongoose");
+
+        /* The infastructure that handles server requests like get and post, etc. */
+            const express = require("express");
+                /* We actually have to create the app. */
+                    const app = express();
+
+        
+        /* Is this the middleware? - Tim. */
+            app.use(express.urlencoded({ extended: true }));
+           
+        /* This sets up the router. */
+            const equationRouter = express.Router();
+            const portNumber = 3000;
+            app.use("/equations", equationRouter);
+
+        /* This is a function attached to the object we just created,
+        and we're bassically saying "This is the ending of our files."*/
+            app.set("view engine", "ejs");
+        /* Has to come after path. */
+            app.set("views", __dirname);
+
+        // Credentials.
+            require("dotenv").config({
+            path: path.resolve(__dirname, ".env"),
+            });
+
+        // Sherman says we no longer need this.
+        // const { MongoClient, ServerApiVersion } = require("mongodb");
+
+        /* For doing math. */
+            const math = require("mathjs");
+
+        /* Schema for getting data from MongoDB.
+        
+           NOTES:
+            If I want to use my database (Tim) change to "function" instead.
+        */
+            const equationSchema = new mongoose.Schema({
+                equation: String
+            });
+
+            const Equation = mongoose.model("Equation", equationSchema);
+
 
 /* End of boiler plate code. */
 
+class GraphingServer{
 
-/*
-    TO-DO:
+    /* Main function responsible for everything. */
+    static async main(){
 
-    - Currently we do not yet grab the functions from the server. (STILL WIP.)
+        // Allows me to use a seperate CSS file. (DO NOT REMOVE!)
+        app.use(express.static("."));
 
-*/
 
-class GraphTestServer {
+        /* All paths. */
 
-    static async main() {
+            await mongoose.connect(process.env.MONGO_CONNECTION_STRING);
+            console.log("Connected to MongoDB");
 
-        /* Validate port argument. */
 
-        if (process.argv.length !== 3 || process.argv[2] === "" || isNaN(Number(process.argv[2]))) {
-            process.stdout.write("Usage: node graphTestServer.js <port>\n");
-            process.exit(1);
-        }
+            /* All gets and posts go under here. */
 
-        const portNumber = Number(process.argv[2]);
+                equationRouter.get("/add", (req, res) => {
+                    res.render("Add_Equation", {
+                        message: null
+                    });
+                });
 
-        // See if this works.
-            const databaseName = process.env.MONGO_DB_NAME || "CMSC335DB";
-            const collectionName = process.env.MONGO_COLLECTION_NAME || "functions_collection";
+                equationRouter.post("/add", async (req, res) => {
+                    const newEq = new Equation({
+                        equation: req.body.equation
+                    });
+                    await newEq.save();
+                    res.render("Add_Equation", {
+                        message: `${req.body.equation} was added successfully!`
+                    });
+                });
 
+                equationRouter.get("/delete", async (req, res) => {
+                    const equations = await Equation.find({});
+                    res.render("Delete_Equation", {
+                        equations: equations
+                    })
+                });
+
+                equationRouter.post("/delete", async (req, res) => {
+                    await Equation.findByIdAndDelete(req.body.id);
+                    res.redirect("/equations/delete");
+                });
+
+                app.get("/", async (req, res) => {
+                    const equations = await Equation.find({});
+                    res.render("Graph_Display", {
+                        equations: equations
+                    })
+                });
+                
             // --- --- --- ---
 
-            const uri = process.env.MONGO_CONNECTION_STRING;
-        // --- --- --- ---
+                /*
+                    I need a way to get the temperatures,
+                    without having Sherman's password inside
+                    of the browser program.
+                                                      - Tim.
 
-        const prompt = "Stop to shutdown the server: ";
+                    Because the BROWSER cannot access .env like so
+                    
+                        const API_KEY = process.env.API_KEY;
+                    
+                    , only the SERVER can.
+                
+                    This is the code that grabs the weekly
+                    temperatures.
+                */
+                app.get("/getTemperatures", async (request, response) => {
 
-        // Check if we actually got the URI.
-        if (!uri) {
-            console.error("Critical Error, there is a missing MONGO_CONNECTION_STRING in .env");
-            process.exit(1);
-        }
+                    try {          
+                        //I'm sorry Sherman, but it litterally won't work unless I paste the raw password here
+                        //You can try and figure out this bug, I just can't right now.
+                        const API_KEY = "49c9d02d61724f8c9ee164202261112";
 
-        const client = new MongoClient(uri, { serverApi: ServerApiVersion.v1 });
+                        const res = await fetch(
+                        `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=London&days=7`
+                        );
 
-        // Attempt to host website.
+                        // Coverts JSON to JavaScript Object.
+                        const data = await res.json();
 
-        try {
-            // Start.
-            await client.connect();
-            const collection = client.db(databaseName).collection(collectionName);
-
-            // Allows me to use a seperate CSS file.
-            app.use(express.static("."));
-
-            // This renders Graph_Display.ejs.
-                app.get("/", (request, response) => {
-
-                    response.render("Graph_Display");
-                });
-
-            // This is the code that grabs the function.
-
-                app.get("/getfunctions", async (request, response) => {
-                    try {
-                        // Grabs all documents and turns them into an array of document objects.
-                        const documents = await collection.find({}).toArray();
-
-                        // Getting strings from MongoDB.
-                        const expression_array = documents
-                            .map((document) => document.function) // document.function is the function field you are grabbing from MongoDB.
-                            .filter((expression) => typeof expression === "string" && expression.trim().length > 0);
-                                                                                      // Eliminates whitespace, then checks if it's more than 0.
-                        //Sends the array back.
-                        response.json(["0", ...expression_array]);
-                        // Decide whether to add the 0 myself in Graph_Display.ejs or leave this here.
+                        // You could get the daily averages like this:
+                        const weeklyTemperature = data.forecast.forecastday.map(entry => entry.day.avgtemp_f);                                
+                        
+                        //Sends the array back as JSON text.
+                        response.json(weeklyTemperature);
 
                     } catch (error) {
-                        // This only checks to see if there was an error, not if it actually returned an array of strings.
-                        console.error("Error fetching functions from MongoDB:", error);
-                        response.status(500).json({ error: "Failed to load functions from database" });
+                        // This only checks to see if there was an error, not if it actually returned an array.
+                        console.error("Error fetching temperatures from API:", error);
+                        response.status(500).json({ error: "Failed to load functions from API!" });
                     }
+
                 }); // End of function.
 
-            // This is strictly nessecary.
+                // Gives message when server is running.
                 app.listen(portNumber, () => {
-                    console.log(`Web server running at http://localhost:${portNumber}`);
-                    process.stdout.write(prompt);
+                    console.log(`Server running on port ${portNumber}`);
                 });
 
-        } catch (error) {
-            console.error("Startup / MongoDB connection error:", error);
-            await client.close();
-            process.exit(1);
-        }
+                // Allows me to stop program in terminal.
+                const prompt = "Stop to shutdown the server: ";
 
-        /* Console command listener for graceful shutdown. */
-        process.stdin.on("readable", async function () {
-            const input = process.stdin.read();
-            if (input !== null) {
-                const command = input.toString().trim().toLowerCase();
+                process.stdin.on("readable", async function () {
+                    const input = process.stdin.read();
+                    if (input !== null) {
+                        const command = input.toString().trim().toLowerCase();
 
-                if (command === "stop") {
-                    process.stdout.write("Shutting down the server\n");
-                    await client.close();
-                    process.exit(0);
-                } else {
-                    process.stdout.write(`Invalid command: ${command}\n`);
-                }
+                        if (command === "stop") {
+                            process.stdout.write("Shutting down the server\n");
+                            await mongoose.connection.close();
+                            process.exit(0);
+                        } else {
+                            process.stdout.write(`Invalid command: ${command}\n`);
+                        }
 
-                process.stdout.write(prompt);
-                process.stdin.resume();
+                        process.stdout.write(prompt);
+                        process.stdin.resume();
+                    }
+                });
+
+
+                } // End of main.
             }
-        });
 
-        
-        // --- (End of Main) ---
-    }
+/* End of class. */
 
-} // End of class.
-
-GraphTestServer.main();
+/* Call this function to execute the rest of the code. */
+GraphingServer.main();

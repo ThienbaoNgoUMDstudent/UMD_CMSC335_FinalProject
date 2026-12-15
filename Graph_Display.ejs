@@ -23,29 +23,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
 
 <!--
-TO-DOs:
+Requirements Finished:
 
-        (After mini server is working.)(Working.)
+    NodeJS : Yes
+    Express: Yes(?)
+    Router : Yes
+   Mongoose: Yes
+    MongoDB: Yes
 
-- Add CSS
-  - Font (and background?)
-    - Add google font
-      - Refer to "to_be_implemented."
+  Form-used: Yes
 
-- Add a weather temp function with test code.
-  - Add a scale_value? (We wouldn't want temperatures going off the chart or look like it's in weird places.)
-        
-- Handle the weather app yourself.
+    CSS    : Yes(?)
 
-    (Only for style, not nessecary.)
-- Add a way to erase lines without resetting the page?
+    API    : NO (Tim's work)
 
+    Hosted on Render: NO (Sherman)
+    Video Done: NO       (Sherman)
+-->
 
-    What are Sherman's responsibilities?
-- router
-- Mongoose
-- Server
-- TBD
+<!--
+Personal Touches TO-DOs:
+
+Make a height scale that scales based off of the the highest temp, 20percent above that.
+
+Perhaps make the length 700, to represent the 7 days of the week?
 
 -->
 
@@ -55,9 +56,7 @@ TO-DOs:
 
     <body>
 
-        <!--
-        Could be important to load this first.
-        -->
+        <!-- It is important to load this first, makes the use of evaluate possible. -->
         <script src="https://unpkg.com/mathjs@15.3.0/lib/browser/math.js"></script>
 
         <h2>Graph</h2>
@@ -65,8 +64,6 @@ TO-DOs:
         <div>
         The graph below only has quadrants I and IV.
         </div>
-
-        <hr>
 
         <!-- 
         As in these ones.
@@ -78,7 +75,7 @@ TO-DOs:
         -->
 
         <!-- The Graph. -->
-        <canvas id="canvas" width="600" height="400"></canvas>
+        <canvas id="canvas" width="700" height="400"></canvas>
 
 
         <hr>
@@ -86,17 +83,6 @@ TO-DOs:
         <div>
         When inputting your equation, only use 'x' as the variable name.
         </div>
-
-        
-        <br>
-        Link 1
-        <br>
-        <br>
-        Link 2
-        <br>
-        <br>
-        Link 3
-        
 
         <script>
 
@@ -107,13 +93,9 @@ TO-DOs:
             const canvas = document.querySelector("canvas");
             const context = canvas.getContext("2d");
             
-            // I think this also goes unused.
-            const DEFAULTFUNCTIONS = ["0"];
-
-            let run_functions = ["0"]
-
-            // Currently unused.
-            const TESTFUNCTIONS = ["0", "x", "2 * x"];
+            const MERIDIAN = ["0"];
+            const DBFUNCTIONS = 
+                <%- JSON.stringify(equations.map(e => e.equation)) %>;
 
         // Sets up how the line will be drawn.
         let next_color =
@@ -132,20 +114,8 @@ TO-DOs:
             let [origin_x, origin_y] = origin;
 
 
-        // Test Functions.
+/* Functions. */
 
-            function test1_SinWave(x){
-
-                const amplitude = 80;
-                const frequency = 0.03;
-
-                return amplitude * Math.sin(frequency * x);
-
-            }
-
-        // End of Test Functions.
-
-        
         // Helper Functions:
 
             function* generator() {
@@ -156,141 +126,229 @@ TO-DOs:
                 }
             }
 
-        // Keep it as doMath.
+        // Displaying:
 
+            /* 
+                This function, just called "doMath", takes whatever x you input, you returns y out.
+                
+                You must use variable x in the expression (string) that you want to pass in.
+            */
             function doMath(x, expression){
                 
                 // Something to do all math.
                 return math.evaluate(expression, { x: x });
-            }
-        
 
-        // WIP.
-        // You essentially made a URL route that acts like a function.
-        async function getFunctions() {
-            try {
+                /*
+                    NaN or Infinity (such as dividing by 0 or Math.sqrt(-1))
+                Implement catch cases.
 
-                // Sends a signal to the Graphing Server to retreive data.
-                const response = await fetch("/getfunctions");
-
-                // This checks to see if able to get the arrays from MongoDB successfully.
-                // If not, then it throws a new error.
-                if (!response.ok) {
-                    throw new Error(`Server responded with status ${response.status}`);
-                }
-
-                // Turns JSON into an array.
-                const expressions = await response.json();
-
-                // Checks to see if we actually got an Array.
-                if (!Array.isArray(expressions)) {
-                    throw new Error("Expected an array of expressions from /getfunctions");
-                }
-
-                return expressions;
-
-            } catch (error) {
-                console.error("Failed to load functions in Graph_Display:", error);
-            }
-        }
-
-        // getWeather. Not made yet.
-
-
-
-        let shutOff = generator();
-        function drawFunction(expression) {
-
-            context.fillStyle = next_color;
-
-            // y never changes. Only display y.
-            /*y already equals canvas.height / 2*/
-
-            //
-            for (let x = origin_x; x <= canvas.width; x += 1) {
-
-                /* 
-                    Calculate Number.
-                    display_y = y - [result of math equation.];
+                Return error? Then try catch?
                 */
-                    let y = origin_y - doMath(x, expression); // Test.
-
-                // Draw point.
-                context.fillRect(x, y, pointThickness, pointThickness);
-
-                // Reset.
-                y = 0;
 
             }
 
-            // Turn this into a function? MakeColor?
+            // Make a URL route that bassically acts like a function call.
+            async function getTemperatures() {
+                try {
+                    // Sends a signal to the GraphingServer to retreive data.
+                    const response = await fetch("/getTemperatures");
 
-            // After every function is drawn, change color.
-
-                let random1 = Math.floor(Math.random() * (256 / 2));
-                let random2 = Math.floor(Math.random() * (256 / 2));
-                let random3 = Math.floor(Math.random() * (256 / 2));
-
-                const random4 = shutOff.next().value;
-
-                    if(random4 == 1){
-                        random1 = 0;
-                    }
-                    else if(random4 == 2){
-                        random2 = 0;
-                    }
-                    else if(random4 == 3){
-                        random3 = 0;
+                    // This checks to see if able to get the array of temperatures from API successfully.
+                    if (!response.ok) {
+                        // If not, then it throws a new error.
+                        throw new Error(`Server responded with status ${response.status}`);
                     }
 
-                //Insert implemented change color function here.
-                next_color = `rgb(${random1}, ${random2}, ${random3})`
-            
-        } // End of drawFunction.
+                    // Turns JSON text back into an array.
+                    const expressions = await response.json();
 
-        function drawFunctions(theArray){
+                    // Checks to see if we actually got an Array.
+                    if (!Array.isArray(expressions)) {
+                        throw new Error("Expected an array of numbers from /getTemperatures");
+                    }
 
-            /* For loop -> all the equations on mongo DB */
+                    return expressions;
 
-            theArray.forEach(equation => {
-                drawFunction(equation);
-            });
+                } catch (error) {
+                    console.error("There was an error getting the temperatures.", error);
+                }
+            }
 
-        } // End of drawFunctions.
+            /*
+                void function.
+                
+                Like draw Functions, it draws on the canvas and doesn't return any values, but instead of
+            drawing the results of equations, it draws the points of the week's temperature, like a scatter
+            plot graph.
+            */
+            function drawWeather(weeklyTempArray /* ONLY have an array of 7. */ ){
 
-        // Find out how to add functions to cluster (I forgot how).
+                context.fillStyle = "lightblue"; // Is there a light blue?
 
-        async function main(){
+                /* Check if the array is actually an array and 7 long,
+                if not, then end program early. */
+                if (Array.isArray(weeklyTempArray) && weeklyTempArray.length == 7) {
+                    
+                    // Circle can be as big as you want.
+                    const radius = 8;
 
-            // Overrides the default value.
-            run_functions = await getFunctions();
+                    /*
+                        You need both i and x to get the position of the array, and to know where on the x-axis to plot the point.
+                    
+                        i only iterates up to 6th position, and x is split across the canvas into 7 portions.
+                    */
+                    for (let i = 0, x = origin_x; x <= canvas.width && i < 7; x += canvas.width / 7, i++) {             
 
-            // This draws the function.
-            drawFunctions(run_functions);
+                        /* 
+                            y = origin_y - [weather of that particular day.];
 
-        } // End of main.
+                            This plots whatever temperature it was onto THAT portion of the graph.
+                        */
+                            let y = origin_y - weeklyTempArray[i];
 
-        main();
-        
+                        // Draw point represented as a big circle centered at (x, y).
+                        context.beginPath();
+                        context.arc( (x + (canvas.width / 14)) , y, radius, 0, Math.PI * 2);
+                        context.fill();
+
+                        // Reset.
+                        y = 0;
+
+                    }
+
+                }
+                else{
+                    // Do nothing.
+                }
+
+                // End of program.
+            }
+
+            /*
+            This is the function that handles drawing the expression on the graph. 
+            */
+            let shutOff = generator();
+            function drawFunction(expression) {
+
+                context.fillStyle = next_color;
+
+                // y never changes. Only display y.
+                /*y already equals canvas.height / 2*/
+
+                //
+                for (let x = origin_x; x <= canvas.width; x += 1) {
+
+                    // Only draws on the graph if it's a valid point (not imaginary or some kind of INFINITE).
+                    try {
+                        // Calculate Number.
+                        // display_y = y - [result of math equation.]
+                        let y = origin_y - doMath(x, expression);
+
+                        context.fillRect(x, y, pointThickness, pointThickness);
+                    } catch (error) {
+                        // Skip drawing this point if evaluating the expression throws.
+                        console.warn(`Skipping point at x=${x} for "${expression}":`, error);
+                    }
+
+                }
+
+                // Turn this into a function? MakeColor?
+                // After every function is drawn, change color.
+
+                    let random1 = Math.floor(Math.random() * (256 / 2));
+                    let random2 = Math.floor(Math.random() * (256 / 2));
+                    let random3 = Math.floor(Math.random() * (256 / 2));
+
+                    const random4 = shutOff.next().value;
+
+                        if(random4 == 1){
+                            random1 = 0;
+                        }
+                        else if(random4 == 2){
+                            random2 = 0;
+                        }
+                        else if(random4 == 3){
+                            random3 = 0;
+                        }
+
+                    //Insert implemented change color function here.
+                    next_color = `rgb(${random1}, ${random2}, ${random3})`
+                
+            } // End of drawFunction.
+
+            function drawFunctions(theArray = DEFAULTFUNCTIONS){
+
+                /* For loop -> all the equations on mongo DB */
+
+                theArray.forEach(equation => {
+                    drawFunction(equation);
+                });
+
+            }
+
+            async function main() {
+                // Draws the line going through the middle of the graph.
+                drawFunctions(MERIDIAN);
+
+                try {
+                    const WEEKLY_TEMP = await getTemperatures();
+                    drawWeather(WEEKLY_TEMP);
+                }
+                catch (error) {
+                    // Don't draw or log temperatures when fetching fails.
+                    console.error("Failed to fetch temperatures:", error);
+                }
+
+                // Draws all of the functions retrieved from the server.
+                drawFunctions(DBFUNCTIONS);
+            }
+            main();
 
     </script>
+ 
+    
+    <br>
 
+    Here's where you can add a function to the database:
+    <br>
+    <a href="/equations/add">
+        <button>Add Equation</button>
+    </a>
+
+    <br>
+    <br>
+
+    Here's where you can delete functions from the database
+    <br>
+    <a href="/equations/delete">
+        <button>Delete Equation</button>
+    </a>
+
+    <br>
+    <br>
+    (Filler for something later. Like turning on and off weather display.)
+
+
+    <h3>Stored Equations</h3>
+    <ul>
+    <% equations.forEach(function(item) { %>
+        <li><%= item.equation %></li>
+    <% }) %>
+    </ul>
 
     <!-- End of script. -->
 
-        
-        <pre class="Reading">
-        </pre>
-
-        <div id="preamble">
-        The following is a demo of our application:
-        </div>
+        <span id="preamble">
+        The following shows a demonstration of our application in use:
+        </span>
 
         <br>
-        <!-- We link our final video here? -->
         <iframe width="300" height="300" src="https://www.youtube.com/embed/Bg6dxhJbq78"></iframe>
 
     <hr>
+
+    <strong> (End of page!) </strong>
+    <!-- Was originally the last updated, but I can't get it working. -->
 
     </body> <!-- End of body. -->
 

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Add Equations</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Google Font: Science Gothic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <h1>Add Equation</h1>
+
+    <% if (typeof message !== 'undefined') { %>
+        <p style="color:green;">
+            <%= message %>
+        </p>
+    <% } %>
+
+    <form action="/equations/add" method="POST">
+        <label for="equation">Equation:</label>
+
+        <input type="text" id="equation" name="equation" required>
+        <button type="submit">Add Equation</button>
+    </form>
+    <br>
+
+    <a href="/">Back to Graph</a>
+
+</body>
+</html>
