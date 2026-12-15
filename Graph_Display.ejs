@@ -59,9 +59,9 @@ Perhaps make the length 700, to represent the 7 days of the week?
         <!-- It is important to load this first, makes the use of evaluate possible. -->
         <script src="https://unpkg.com/mathjs@15.3.0/lib/browser/math.js"></script>
 
-        <h2>Graph</h2>
+        <h2 class="Program_Name">Graphing Calculator</h2>
 
-        <div>
+        <div class="Minimize">
         The graph below only has quadrants I and IV.
         </div>
 
@@ -94,6 +94,8 @@ Perhaps make the length 700, to represent the 7 days of the week?
             const context = canvas.getContext("2d");
             
             const MERIDIAN = ["0"];
+
+            //The below is just a warning. - Tim.
             const DBFUNCTIONS = 
                 <%- JSON.stringify(equations.map(e => e.equation)) %>;
 
@@ -134,17 +136,21 @@ Perhaps make the length 700, to represent the 7 days of the week?
                 You must use variable x in the expression (string) that you want to pass in.
             */
             function doMath(x, expression){
-                
+
                 // Something to do all math.
-                return math.evaluate(expression, { x: x });
+                let answer = math.evaluate(expression, { x: x });
 
                 /*
                     NaN or Infinity (such as dividing by 0 or Math.sqrt(-1))
                 Implement catch cases.
-
-                Return error? Then try catch?
                 */
+                if (typeof answer !== "number" || !Number.isFinite(answer)) {
+                    throw new Error(`Infinity or Non-Finite Number!`);
+                    //This will be try catch'd in a different code.
+                }
 
+                /* Return result? */
+                return answer;
             }
 
             // Make a URL route that bassically acts like a function call.
@@ -218,7 +224,7 @@ Perhaps make the length 700, to represent the 7 days of the week?
 
                 }
                 else{
-                    // Do nothing.
+                    // Do nothing. If it's not a proper array representing the week, we don't print it.
                 }
 
                 // End of program.
@@ -309,7 +315,7 @@ Perhaps make the length 700, to represent the 7 days of the week?
     
     <br>
 
-    Here's where you can add a function to the database:
+    <span class="Minimize">Here's where you can add a function to the database:</span>
     <br>
     <a href="/equations/add">
         <button>Add Equation</button>
@@ -318,7 +324,7 @@ Perhaps make the length 700, to represent the 7 days of the week?
     <br>
     <br>
 
-    Here's where you can delete functions from the database
+    <span class="Minimize">Here's where you can delete functions from the database:</span>
     <br>
     <a href="/equations/delete">
         <button>Delete Equation</button>
@@ -326,8 +332,12 @@ Perhaps make the length 700, to represent the 7 days of the week?
 
     <br>
     <br>
-    (Filler for something later. Like turning on and off weather display.)
 
+    <span class="Minimize">DELETE ALL ENTRIES:</span>
+    <br>
+    <a href="/equations/delete-all">
+        <button>Delete All Equations</button>
+    </a>
 
     <h3>Stored Equations</h3>
     <ul>
@@ -338,7 +348,7 @@ Perhaps make the length 700, to represent the 7 days of the week?
 
     <!-- End of script. -->
 
-        <span id="preamble">
+        <span class="preamble">
         The following shows a demonstration of our application in use:
         </span>
 

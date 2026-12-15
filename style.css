@@ -8,7 +8,15 @@ body {
     background-color: white;
 }
 
-#preamble {
+.preamble {
     color: darkred;
     font-size: 20px;
+}
+
+.Program_Name{
+    color: darkred;
+}
+
+.Minimize{
+    font-size: 13.5px;
 }

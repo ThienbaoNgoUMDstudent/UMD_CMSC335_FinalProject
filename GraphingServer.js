@@ -5,7 +5,7 @@
     Don't forget! Remove the node_modules folder
     before you submit!
 
-    Ask Sherman to fix API_KEY bug.
+    - Ask Sherman to fix API_KEY bug.
 
 */
 
@@ -75,7 +75,6 @@ class GraphingServer{
         // Allows me to use a seperate CSS file. (DO NOT REMOVE!)
         app.use(express.static("."));
 
-
         /* All paths. */
 
             await mongoose.connect(process.env.MONGO_CONNECTION_STRING);
@@ -86,7 +85,7 @@ class GraphingServer{
 
                 equationRouter.get("/add", (req, res) => {
                     res.render("Add_Equation", {
-                        message: null
+                        message: null //What does this do? - Tim.
                     });
                 });
 
@@ -112,6 +111,20 @@ class GraphingServer{
                     res.redirect("/equations/delete");
                 });
 
+                // Tim Prototype.
+
+                    equationRouter.get("/delete-all", async (req, res) => {
+                        const equations = await Equation.find({});
+                        res.render("Delete_All");
+                    });
+
+                    equationRouter.post("/delete-all", async (req, res) => {
+                        await Equation.deleteMany({});
+                        res.redirect("/");
+                    });
+
+                // --- --- --- ---
+
                 app.get("/", async (req, res) => {
                     const equations = await Equation.find({});
                     res.render("Graph_Display", {
@@ -129,7 +142,7 @@ class GraphingServer{
 
                     Because the BROWSER cannot access .env like so
                     
-                        const API_KEY = process.env.API_KEY;
+                        const API_KEY = "49c9d02d61724f8c9ee164202261112";
                     
                     , only the SERVER can.
                 
