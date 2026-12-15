@@ -35,7 +35,7 @@ Requirements Finished:
 
     CSS    : Yes(?)
 
-    API    : NO (Tim's work)
+    API    : YES (Tim's work)
 
     Hosted on Render: NO (Sherman)
     Video Done: NO       (Sherman)
@@ -44,10 +44,7 @@ Requirements Finished:
 <!--
 Personal Touches TO-DOs:
 
-Make a height scale that scales based off of the the highest temp, 20percent above that.
-
-Perhaps make the length 700, to represent the 7 days of the week?
-
+Make a height scale that scales based off of the the highest temp, 20percent above that. (No, no time. - Tim.)
 -->
 
 </head>
@@ -253,12 +250,14 @@ Perhaps make the length 700, to represent the 7 days of the week?
                         context.fillRect(x, y, pointThickness, pointThickness);
                     } catch (error) {
                         // Skip drawing this point if evaluating the expression throws.
-                        console.warn(`Skipping point at x=${x} for "${expression}":`, error);
+
+                        //Commented out, because for SOME equations there are MANY pointed skipped.
+                        //Uncomment if you would like to see.
+                        //console.warn(`Skipping point at x=${x} for "${expression}":`, error);
                     }
 
                 }
 
-                // Turn this into a function? MakeColor?
                 // After every function is drawn, change color.
 
                     let random1 = Math.floor(Math.random() * (256 / 2));
@@ -338,6 +337,15 @@ Perhaps make the length 700, to represent the 7 days of the week?
     <a href="/equations/delete-all">
         <button>Delete All Equations</button>
     </a>
+
+    <br>
+    <br>
+
+    <span class="Minimize">Turn weather plotting ON/OFF</span>
+    <br>
+    <form action="/equations/turnWeatherON_OFF" method="POST">
+        <button>Turn weather ON/OFF</button>
+    </form>
 
     <h3>Stored Equations</h3>
     <ul>

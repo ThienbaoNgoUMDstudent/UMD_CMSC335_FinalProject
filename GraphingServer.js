@@ -67,6 +67,9 @@
 
 /* End of boiler plate code. */
 
+let displayWeather = true;
+const SHERMAN_API_KEY = "49c9d02d61724f8c9ee164202261112";
+
 class GraphingServer{
 
     /* Main function responsible for everything. */
@@ -151,10 +154,20 @@ class GraphingServer{
                 */
                 app.get("/getTemperatures", async (request, response) => {
 
-                    try {          
-                        //I'm sorry Sherman, but it litterally won't work unless I paste the raw password here
-                        //You can try and figure out this bug, I just can't right now.
-                        const API_KEY = "49c9d02d61724f8c9ee164202261112";
+                    try {
+
+                        let API_KEY;
+
+                        // If displayWeather is true, then-
+                        if( displayWeather == true ){
+                            //I'm sorry Sherman, but it litterally won't work unless I paste the raw password here
+                            //You can try and figure out this bug, I just can't right now.
+                            API_KEY = SHERMAN_API_KEY;
+                        }
+                        // Else do this.
+                        else{
+                            API_KEY = null;
+                        }
 
                         const res = await fetch(
                         `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=London&days=7`
@@ -171,11 +184,18 @@ class GraphingServer{
 
                     } catch (error) {
                         // This only checks to see if there was an error, not if it actually returned an array.
-                        console.error("Error fetching temperatures from API:", error);
+                        console.error("Unable to load temperatures from API:", error);
                         response.status(500).json({ error: "Failed to load functions from API!" });
                     }
 
                 }); // End of function.
+
+                equationRouter.post("/turnWeatherON_OFF", async (request, response) => {
+
+                    displayWeather = !displayWeather;
+                    response.redirect("/");
+
+                });
 
                 // Gives message when server is running.
                 app.listen(portNumber, () => {
